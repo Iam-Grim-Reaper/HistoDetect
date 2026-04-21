@@ -1,482 +1,280 @@
-\# 🧠 HistoDetect — AI-Powered Histopathological Cancer Detection
+# 🧠 HistoDetect — AI-Powered Histopathological Cancer Detection
 
+## 🚀 Overview
 
+**HistoDetect** is an end-to-end deep learning system for automated detection of lung and colon cancer from histopathological images.
 
-\## 🚀 Overview
+It combines:
 
+* **ConvNeXt-Small** for high-performance classification
+* **Grad-CAM** for explainable AI
+* A **FastAPI + Next.js** full-stack deployment
 
+This project demonstrates a complete pipeline from **data preprocessing → model inference → explainable visualization → user interaction**.
 
-\*\*HistoDetect\*\* is an end-to-end deep learning system designed to assist in the automated detection of lung and colon cancer from histopathological images.
+---
 
+## 🎯 Why This Project Matters
 
+Early cancer detection is critical for improving survival rates. Manual histopathological analysis is:
 
-The system leverages a fine-tuned \*\*ConvNeXt-Small\*\* model for high-accuracy classification and integrates \*\*Grad-CAM (Gradient-weighted Class Activation Mapping)\*\* to provide visual explanations, enhancing interpretability and trust in AI-driven diagnosis.
+* time-consuming
+* prone to inter-observer variability
 
+HistoDetect provides:
 
+* ⚡ Faster analysis
+* 🧠 AI-assisted decision support
+* 🔍 Transparent predictions via explainability
 
-This project demonstrates a complete AI pipeline—from model training to deployment—integrated into an interactive web application.
+---
 
+## 🧩 Key Features
 
+### 🔬 Multi-Class Classification
 
-\---
+* Lung Benign
+* Lung Adenocarcinoma
+* Lung Squamous Cell Carcinoma
+* Colon Adenocarcinoma
+* Colon Benign
 
+### 🧠 Deep Learning Model
 
+* ConvNeXt-Small (transfer learning)
+* Fine-tuned on histopathology dataset
+* Optimized using augmentation + normalization
 
-\## 🧩 Key Features
+### 🔥 Explainable AI (XAI)
 
+* Grad-CAM heatmaps
+* Highlights tumor-relevant regions
+* Improves interpretability
 
+### 🌐 Full-Stack Application
 
-\* 🔬 \*\*Multi-class Cancer Detection\*\*
+* **Backend**: FastAPI (REST APIs)
+* **Frontend**: Next.js + Tailwind CSS
 
+### ⚡ Real-Time Inference
 
+Upload image → get prediction + heatmap instantly
 
-&#x20; \* Lung Benign
+---
 
-&#x20; \* Lung Adenocarcinoma
-
-&#x20; \* Lung Squamous Cell Carcinoma
-
-&#x20; \* Colon Adenocarcinoma
-
-&#x20; \* Colon Benign
-
-
-
-\* 🧠 \*\*Deep Learning Model\*\*
-
-
-
-&#x20; \* Fine-tuned ConvNeXt-Small architecture
-
-&#x20; \* Transfer learning with optimized hyperparameters
-
-
-
-\* 🔥 \*\*Explainable AI (XAI)\*\*
-
-
-
-&#x20; \* Grad-CAM heatmaps to highlight regions influencing predictions
-
-
-
-\* 🌐 \*\*Full-Stack Web Application\*\*
-
-
-
-&#x20; \* Backend: FastAPI
-
-&#x20; \* Frontend: React (Next.js)
-
-
-
-\* ⚡ \*\*Real-time Inference\*\*
-
-
-
-&#x20; \* Upload image → Get prediction + visualization instantly
-
-
-
-\* 📊 \*\*Robust Preprocessing Pipeline\*\*
-
-
-
-&#x20; \* Image normalization, resizing, augmentation
-
-
-
-\---
-
-
-
-\## 🏗️ System Architecture
-
-
+## 🏗️ System Architecture
 
 ```
-
-User Upload Image
-
-&#x20;       ↓
-
-Frontend (React / Next.js)
-
-&#x20;       ↓
-
+User Image Upload
+        ↓
+Frontend (Next.js UI)
+        ↓
 FastAPI Backend (REST API)
-
-&#x20;       ↓
-
-Preprocessing Pipeline
-
-&#x20;       ↓
-
-ConvNeXt Model Inference
-
-&#x20;       ↓
-
+        ↓
+Image Preprocessing
+        ↓
+ConvNeXt Model
+        ↓
 Grad-CAM Generation
-
-&#x20;       ↓
-
-Prediction + Heatmap Response
-
-&#x20;       ↓
-
-Frontend Visualization
-
+        ↓
+Prediction + Heatmap
+        ↓
+Frontend Display
 ```
 
+---
 
+## ⚙️ How It Works (Technical Flow)
 
-\---
+1. Image is uploaded via frontend
+2. Backend validates and preprocesses:
 
+   * resizing
+   * normalization
+3. Image passed to ConvNeXt model
+4. Model outputs class probabilities
+5. Grad-CAM:
 
+   * extracts feature maps
+   * computes gradients
+   * generates heatmap
+6. Response sent back to frontend
 
-\## 🛠️ Tech Stack
+---
 
+## 🛠️ Tech Stack
 
+### Machine Learning
 
-\### 🔹 Machine Learning
+* PyTorch
+* ConvNeXt-Small
+* Grad-CAM
 
+### Backend
 
+* FastAPI
+* Uvicorn
 
-\* Python
+### Frontend
 
-\* PyTorch
+* Next.js
+* React
+* Tailwind CSS
 
-\* ConvNeXt-Small
+### Utilities
 
-\* Grad-CAM
+* NumPy
+* OpenCV
+* Matplotlib
 
+---
 
-
-\### 🔹 Backend
-
-
-
-\* FastAPI
-
-\* Uvicorn
-
-
-
-\### 🔹 Frontend
-
-
-
-\* React
-
-\* Next.js
-
-\* Tailwind CSS
-
-
-
-\### 🔹 Tools
-
-
-
-\* NumPy, OpenCV
-
-\* Matplotlib
-
-\* Google Colab (training)
-
-
-
-\---
-
-
-
-\## 📂 Project Structure
-
-
+## 📂 Project Structure
 
 ```
-
 histodetect/
-
-│
-
 ├── backend/
-
 │   ├── app/
-
-│   │   ├── api/           # API routes
-
-│   │   ├── core/          # Configurations
-
-│   │   ├── models/        # Model loading
-
-│   │   ├── services/      # Inference + Grad-CAM
-
-│   │   ├── utils/         # Preprocessing
-
-│   │   └── main.py        # FastAPI entry point
-
+│   │   ├── api/
+│   │   ├── core/
+│   │   ├── models/
+│   │   ├── services/
+│   │   ├── utils/
+│   │   └── main.py
 │   ├── requirements.txt
-
 │
-
 ├── frontend/
-
-│   ├── app/               # Pages
-
-│   ├── components/        # UI components
-
-│   ├── lib/               # API utilities
-
-│   └── public/            # Static assets
-
+│   ├── app/
+│   ├── components/
+│   ├── lib/
+│   └── public/
 │
-
 └── README.md
-
 ```
 
+---
 
+## ⚙️ Setup Instructions
 
-\---
-
-
-
-\## ⚙️ Installation \& Setup
-
-
-
-\### 1️⃣ Clone Repository
-
-
+### Clone
 
 ```bash
-
 git clone https://github.com/Iam-Grim-Reaper/HistoDetect.git
-
 cd HistoDetect
-
 ```
 
+---
 
-
-\---
-
-
-
-\### 2️⃣ Backend Setup (FastAPI)
-
-
+### Backend Setup
 
 ```bash
-
 cd backend
-
 python -m venv venv
-
-venv\\Scripts\\activate   # Windows
-
+venv\Scripts\activate
 pip install -r requirements.txt
-
-```
-
-
-
-Run backend:
-
-
-
-```bash
-
 uvicorn app.main:app --reload
-
 ```
 
+---
 
-
-\---
-
-
-
-\### 3️⃣ Frontend Setup (Next.js)
-
-
+### Frontend Setup
 
 ```bash
-
 cd frontend
-
 npm install
-
 npm run dev
-
 ```
 
+---
 
+## 🔌 API Endpoints
 
-\---
+### Health Check
 
+```
+GET /health
+```
 
+### Prediction
 
-\## ▶️ Usage
+```
+POST /predict
+```
 
+**Input:**
 
+* Image file (jpg/png)
 
-1\. Open the frontend in browser
+**Output:**
 
-2\. Upload a histopathology image
+* Predicted class
+* Confidence score
+* Grad-CAM heatmap
 
-3\. View:
+---
 
-
-
-&#x20;  \* Predicted cancer class
-
-&#x20;  \* Confidence score
-
-&#x20;  \* Grad-CAM heatmap visualization
-
-
-
-\---
-
-
-
-\## 📊 Model Performance
-
-
+## 📊 Model Performance
 
 | Metric    | Value |
-
 | --------- | ----- |
-
-| Accuracy  | \~99%  |
-
+| Accuracy  | ~99%  |
 | Precision | High  |
-
 | Recall    | High  |
-
 | F1 Score  | High  |
 
+---
 
+## 🧪 Dataset
 
-> Note: High accuracy is achieved due to dataset quality and augmentation strategies.
+* Lung & Colon Histopathology Dataset
+* ~25,000 images
+* 5 classes
+* Augmented dataset for training robustness
 
+---
 
+## 🔍 Explainability
 
-\---
+Grad-CAM highlights critical regions influencing predictions, making the model:
 
+* interpretable
+* clinically useful
+* less of a “black box”
 
+---
 
-\## 🧪 Dataset
+## 📸 Screenshots
 
+> Add:
 
+* Upload UI
+* Prediction result
+* Grad-CAM output
 
-\* \*\*Lung and Colon Cancer Histopathological Images Dataset\*\*
+---
 
-\* \~25,000 images
+## 🚧 Future Work
 
-\* 5 balanced classes
+* Whole-slide image support (WSI)
+* Model ensemble
+* Cloud deployment (Azure / AWS)
+* Clinical validation datasets
+* Performance optimization for edge devices
 
-\* Derived via augmentation from original microscopy images
+---
 
+## 📌 Conclusion
 
+HistoDetect bridges deep learning and medical diagnostics by combining **accuracy with interpretability**, making it suitable for real-world healthcare assistance systems.
 
-\---
+---
 
+## 👤 Author
 
+**Shriyans (Iam-Grim-Reaper)**
 
-\## 🔍 Explainability with Grad-CAM
+---
 
+## ⭐ Support
 
-
-Grad-CAM enables visual interpretation by highlighting the regions in the image that contributed most to the model's decision.
-
-
-
-This is critical in medical AI systems to:
-
-
-
-\* Improve trust
-
-\* Assist clinical validation
-
-\* Reduce black-box concerns
-
-
-
-\---
-
-
-
-\## 📸 Screenshots (Add these)
-
-
-
-\* UI Upload Page
-
-\* Prediction Output
-
-\* Grad-CAM Heatmap Example
-
-
-
-\---
-
-
-
-\## 🚧 Future Enhancements
-
-
-
-\* 🧬 Multi-instance learning (whole-slide images)
-
-\* ☁️ Cloud deployment (Azure / AWS)
-
-\* 📱 Mobile compatibility
-
-\* 🧠 Model ensemble for improved robustness
-
-\* 📊 Clinical dataset validation
-
-
-
-\---
-
-
-
-\## 📌 Conclusion
-
-
-
-HistoDetect demonstrates the practical integration of deep learning and explainable AI in medical imaging. By combining high-performance models with interpretability techniques, the system provides both accuracy and transparency—two critical factors in real-world healthcare applications.
-
-
-
-\---
-
-
-
-\## 👤 Author
-
-
-
-\*\*Shriyans (Iam-Grim-Reaper)\*\*
-
-AI / Data Engineering Enthusiast
-
-
-
-\---
-
-
-
-\## ⭐ If you like this project
-
-
-
-Give it a star on GitHub!
-
-
-
+If you found this useful, consider giving the repo a star!
